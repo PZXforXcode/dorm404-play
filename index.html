@@ -254,7 +254,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
 #case.power #brief{color:#a8f3ff}
 #case.darkness #brief{color:#ffb4a4}
 #case.warden #brief{color:#ffd29e}
-#case.bridge #announcement,#case.radio #announcement,#case.power #announcement,#case.darkness #announcement,#case.warden #announcement{top:32%;font-size:17px}
+#case.bridge #announcement,#case.radio #announcement,#case.power #announcement,#case.darkness #announcement{top:32%;font-size:17px}
+#case.warden #announcement{top:42.5%;font-size:15px;letter-spacing:1.5px;padding:4px 20px}
 #case.bridge .instrument{background:linear-gradient(#192732,#0c1921)}
 #case.radio .instrument{background:linear-gradient(#162922,#0a1714)}
 #case.power .instrument{background:linear-gradient(#172430,#0a131c)}
@@ -315,7 +316,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
   .intro{left:52%;right:3%;bottom:2%}.intro h1{font-size:16px;margin:2px 0 1px}
   #route{margin-bottom:3px;gap:3px}#case.bridge #brief,#case.radio #brief,#case.power #brief,#case.darkness #brief,#case.warden #brief{min-height:16px;font-size:10px}
   #start{height:44px;margin-top:3px;font-size:16px}.intro p{font-size:10px;line-height:1.26}
-  #case.bridge #announcement,#case.radio #announcement,#case.power #announcement,#case.darkness #announcement,#case.warden #announcement{top:37%;font-size:14px}
+  #case.bridge #announcement,#case.radio #announcement,#case.power #announcement,#case.darkness #announcement{top:37%;font-size:14px}
+  #case.warden #announcement{top:46%;font-size:12.5px;letter-spacing:1px;padding:3px 14px}
 }
 .practice .clock svg{display:none}
 .practice .clock:before{content:"慢";font:900 11px sans-serif;background:var(--gold);color:var(--ink);padding:2px}
@@ -416,45 +418,63 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
 #overlay[data-page=blueprint] #buildMortar{background:linear-gradient(169deg,#ffe298,#ffbf46 55%);color:#20170c;font-weight:1000;box-shadow:inset 0 2px #fff7c591,inset 0 -4px #a56120;border:0}
 #overlay[data-page=blueprint] #laterTop{grid-column:1 / -1;min-height:44px}
 #case.bridge #coach,#case.radio #coach,#case.power #coach,#case.darkness #coach,#case.warden #coach{top:23%;border-left-color:var(--mint)}
-#case.warden #coach{top:26%;left:4%;right:82px;border-left-color:var(--gold)}
+#case.warden #coach{top:auto;bottom:calc(var(--mount,22%) + 42px);left:4%;right:86px;max-width:calc(100% - 94px);border-left-color:var(--gold);font-size:12px;line-height:1.42;padding:6px 9px}
+#case.warden #coach b{font-size:13px;margin-bottom:3px}
+#case.warden #coach #skip{height:30px;font-size:11px}
 
-/* 第六关首领「404 宿管长」顶级商业级三段血条、护盾叠加条与技能读条（卷闸弹出时自动避让，零遮挡） */
-#bossHud{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:min(90%,344px);padding:6px 10px 7px;z-index:4;pointer-events:none;clip-path:var(--slab);background:linear-gradient(165deg,#240e13f2,#0d070af7);box-shadow:inset 0 0 0 1.5px #c84b3e,0 6px 20px #000b}
-#bossHud.underGates{top:max(21%,58px)}
-#bossHud[data-phase="2"]{box-shadow:inset 0 0 0 1.5px #7aefff,0 6px 22px #001824cc}
-#bossHud[data-phase="3"]{background:linear-gradient(165deg,#3a1014f7,#160609fa);box-shadow:inset 0 0 0 2px #ff5a45,0 0 22px #ff423277;animation:gateCall .75s ease-in-out alternate infinite}
-.bossHead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;line-height:1.15;white-space:nowrap}
-#bossName{font-size:13px;font-weight:950;color:#fff4dc;letter-spacing:.6px;text-shadow:0 1px 4px #000}
-#bossPhaseTag{font-style:normal;font-size:10.5px;font-weight:900;padding:1px 6px;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);background:#52211d;color:#ffd06b}
+/* 第六关首领「404 宿管长」顶栏固定三行紧凑装甲面板：常驻于 header.instrument，与 #arena 零重叠、全流程零高度抖动 */
+#bossHud{margin-top:5px;padding:4px 8px 5px;width:100%;pointer-events:none;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);background:linear-gradient(165deg,#240e13f2,#0d070af7);box-shadow:inset 0 0 0 1px #c84b3e;line-height:1.15}
+#bossHud[data-phase="2"]{box-shadow:inset 0 0 0 1px #7aefff}
+#bossHud[data-phase="3"]{background:linear-gradient(165deg,#3a1014f7,#160609fa);box-shadow:inset 0 0 0 1.5px #ff5a45}
+.bossHead{display:flex;align-items:center;justify-content:space-between;gap:6px;height:15px;line-height:15px;white-space:nowrap;overflow:hidden}
+#bossName{font-size:12px;font-weight:950;color:#fff4dc;letter-spacing:.4px;text-shadow:0 1px 4px #000}
+#bossPhaseTag{font-style:normal;font-size:10px;font-weight:900;padding:0 5px;line-height:14px;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);background:#52211d;color:#ffd06b;white-space:nowrap}
+#bossHud[data-phase="0"] #bossPhaseTag{background:#5a3b18;color:#ffe08a;animation:gateCall .7s ease-in-out alternate infinite}
 #bossHud[data-phase="2"] #bossPhaseTag{background:#154759;color:#b8ffff}
 #bossHud[data-phase="3"] #bossPhaseTag{background:#8c1d18;color:#fff2cc}
-#bossHpText{font:900 11.5px/1 ui-monospace,monospace;color:#ffd4c2;font-variant-numeric:tabular-nums}
-.bossBar{position:relative;height:11px;background:#1f1114;border:1px solid #6b3836;overflow:hidden}
-.bossBar .fill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c92c29,#ff5e42 65%,#ff9852);transition:width .12s linear}
+#bossHud[data-phase="4"] #bossPhaseTag{background:#3a4a4a;color:#d8e8e6}
+#bossHpText{font:900 11px/15px ui-monospace,monospace;color:#ffd4c2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bossBar{position:relative;height:8px;margin-top:2px;background:#1f1114;border:1px solid #6b3836;overflow:hidden}
+.bossBar .fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c92c29,#ff5e42 65%,#ff9852);transition:width .12s linear}
+#bossHud[data-phase="0"] .bossBar .fill{background:linear-gradient(90deg,#b26a17,#ffca58 60%,#ff8c52);animation:gateCall .7s ease-in-out alternate infinite}
 #bossHud[data-phase="3"] .bossBar .fill{background:linear-gradient(90deg,#e02020,#ff4636 60%,#ffd059)}
-.bossBar .shield{position:absolute;bottom:0;left:0;height:5px;width:0%;background:linear-gradient(90deg,#5ee8ff,#eaffff);box-shadow:0 0 8px #8ef6ff;transition:width .12s linear}
+.bossBar .shield{position:absolute;bottom:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#5ee8ff,#eaffff);box-shadow:0 0 6px #8ef6ff;transition:width .12s linear}
 .bossBar .tick{position:absolute;top:0;bottom:0;width:2px;background:#0a0608e6;pointer-events:none}
-.bossBar .tick.t66{left:66%}.bossBar .tick.t33{left:33%}
-.bossCast{display:flex;align-items:center;gap:7px;margin-top:5px}
-#bossCastLabel{font-size:10.5px;font-weight:900;color:#ffd468;white-space:nowrap}
+.bossBar .tick.t68{left:68%}.bossBar .tick.t36{left:36%}
+.bossBar .barNote{position:absolute;right:4px;top:0;bottom:0;display:flex;align-items:center;font:900 8.5px/1 ui-monospace,monospace;color:#ffe2a8;text-shadow:0 1px 3px #000;letter-spacing:0;white-space:nowrap;pointer-events:none}
+.bossCast{display:flex;align-items:center;gap:6px;height:15px;margin-top:2px;overflow:hidden}
+#bossCastLabel{font-size:10px;font-weight:900;color:#ffd468;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:15px}
+.bossCast.idle #bossCastLabel{color:#c2b3a6;font-weight:750}
+.bossCast.jam #bossCastLabel,.bossCast.dark #bossCastLabel{color:#ff8c72}
+.bossCast.cast #bossCastLabel{color:#ffd468}
+.bossCast.charge #bossCastLabel{color:#ff705c;animation:gateCall .45s ease-in-out alternate infinite}
 .bossCast.shield #bossCastLabel{color:#aef8ff}
-.bossCast.dark #bossCastLabel{color:#ff8c72}
-.castTrack{flex:1;height:5px;background:#2b1b18;overflow:hidden;border:1px solid #754632}
+.bossCast.retreat #bossCastLabel{color:#ffe08a}
+.castTrack{flex:1;min-width:18px;height:4px;background:#2b1b18;overflow:hidden;border:1px solid #754632}
 #bossCastFill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffae38,#fff09e)}
 .bossCast.shield #bossCastFill{background:linear-gradient(90deg,#5ce6ff,#e8ffff)}
-.bossCast.dark #bossCastFill{background:linear-gradient(90deg,#ff4a38,#ff9d6e)}
+.bossCast.dark #bossCastFill,.bossCast.charge #bossCastFill{background:linear-gradient(90deg,#ff4a38,#ff9d6e)}
+.bossCast.retreat #bossCastFill{background:linear-gradient(90deg,#ffca58,#ffe6a8)}
 @media(max-height:540px) and (orientation:landscape){
-  #bossHud{top:4px;padding:4px 8px 5px;width:min(92%,300px)}
-  #bossHud.underGates{top:max(21.5%,54px)}
-  #bossName{font-size:11.5px}#bossPhaseTag{font-size:9.5px;padding:1px 4px}#bossHpText{font-size:10.5px}
-  .bossBar{height:8px}.bossCast{margin-top:3px}#bossCastLabel{font-size:9.5px}
+  #bossHud{margin-top:3px;padding:3px 6px}
+  .bossHead{height:10px;line-height:10px}
+  #bossName{font-size:10.5px}#bossPhaseTag{font-size:9px;line-height:10px;padding:0 3px}#bossHpText{font-size:10.5px;line-height:10px}
+  .bossBar{height:6px;margin-top:0}
+  .bossBar .barNote{font-size:7.5px}
+  .bossCast{height:11px;margin-top:0}
+  #bossCastLabel{font-size:9px;line-height:11px}
+  .castTrack{height:3px}
+  #case.warden #coach{bottom:calc(var(--mount,22%) + 6px);left:3%;right:74px;max-width:calc(100% - 80px);font-size:10px;line-height:1.32;padding:3px 6px}
+  #case.warden #coach b{font-size:11px;margin-bottom:2px}
+  #case.warden #coach #skip{height:26px;font-size:10px}
   #case.warden #switchbox{top:52%;gap:3px}
   #case.warden #batteryHud{padding:2px 5px}
   #case.warden #batteryHud .cells{margin-bottom:2px}#case.warden #batteryHud .cells i{height:6px}
 }
 @media(max-width:360px){
-  #bossHud{padding:5px 7px 6px}
-  #bossName{font-size:11.5px}#bossPhaseTag{font-size:9.5px;padding:1px 4px}#bossHpText{font-size:10.5px}
+  #bossHud{padding:4px 6px 5px}
+  #bossName{font-size:11px}#bossPhaseTag{font-size:9px;padding:0 4px}#bossHpText{font-size:10px}
+  #bossCastLabel{font-size:9.5px}
 }
 #topMount.teach span{outline:2px solid #fffbe5;outline-offset:-3px}
 #topMount.teach:after{content:attr(data-tip);position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 8px 8px;background:var(--gold);color:var(--ink);font-size:11.5px;font-weight:950;clip-path:polygon(0 0,100% 0,100% 78%,58% 78%,50% 100%,42% 78%,0 78%);pointer-events:none;box-shadow:0 3px 10px #000a}
@@ -525,17 +545,17 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         <button class="square" id="pauseBtn" aria-label="暂停"><svg><use href="#pause"/></svg></button>
       </div>
       <div class="progress"></div>
+      <div id="bossHud" aria-live="polite" hidden>
+        <div class="bossHead"><strong id="bossName">404 宿管长</strong><em id="bossPhaseTag">破门倒计时</em><span id="bossHpText"></span></div>
+        <div class="bossBar"><i class="fill" id="bossFill"></i><i class="shield" id="bossShieldFill"></i><span class="tick t68"></span><span class="tick t36"></span><span class="barNote" id="bossBarNote"></span></div>
+        <div class="bossCast" id="bossCastRow"><b id="bossCastLabel"></b><span class="castTrack"><i id="bossCastFill"></i></span></div>
+      </div>
     </header>
     <div id="arena">
       <canvas id="world" role="img" aria-label="楼梯间的丧尸正在逼近 404 房门。点丧尸标记目标，点左右炮台切换主电。"></canvas>
       <div id="gates" hidden>
         <button class="shutter" id="gateLeft" data-side="left" aria-keyshortcuts="1"><em class="badge" hidden></em><canvas width="100" height="100" aria-hidden="true"></canvas><span></span><strong></strong></button>
         <button class="shutter" id="gateRight" data-side="right" aria-keyshortcuts="2"><em class="badge" hidden></em><canvas width="100" height="100" aria-hidden="true"></canvas><span></span><strong></strong></button>
-      </div>
-      <div id="bossHud" aria-live="polite" hidden>
-        <div class="bossHead"><strong id="bossName">404 宿管长</strong><em id="bossPhaseTag">一阶 · 巡楼</em><span id="bossHpText"></span></div>
-        <div class="bossBar"><i class="fill" id="bossFill"></i><i class="shield" id="bossShieldFill"></i><span class="tick t66"></span><span class="tick t33"></span></div>
-        <div class="bossCast" id="bossCastRow" hidden><b id="bossCastLabel"></b><span class="castTrack"><i id="bossCastFill"></i></span></div>
       </div>
       <div id="announcement" hidden></div>
       <div id="switchbox" aria-label="高压配电箱">
@@ -613,7 +633,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
 // 秒、零件、门耐久、归一化行程。实战、战报、教学面板和测试从同一张表取数。
 (function (root) {
   const config = {
-    version: '404.12', hz: 60, hp: 100, critical: 30,
+    version: '404.13', hz: 60, hp: 100, critical: 30,
     // 主炮共用一组蓄能，换电不重置。反击来自门闩，停电也能用。
     tactics: { recharge: 8, nail: 119, arc: 38, links: 5, slow: 1.8,
       counterCD: 4, repel: .105, stun: .9, rageBonus: 60 },
@@ -1634,12 +1654,12 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
 
 </script>
 <script>
-// 第六关「宿管室 · 终局大考（404.12）」：三幕贯穿全程的首领战「404 宿管长」，有机融合前五关全部核心机制并新增五大招牌机制：
-// 1) 三幕全程结构：第 10 秒破门登场，66%/33% 退幕展开总闸绝对力场遥控增援，终局击倒宿管长瞬间触发「总闸殉爆」清场直接获胜（零垃圾清怪时间）；
-// 2) 高压铁壁护盾（500 / 420）：未破盾前减伤 62%，留中段铜排合闸（键 X）造成 540 双倍破盾伤一击击碎；
-// 3) 熄灯点名（严格冷却不连发）：3.6s 读条，打断奖眩晕易伤+零件+回电；放任完成则回血+随从亢奋+电磁封锁主塔；
-// 4) 查寝强光锁塔（高玩套路）：2.2s 红警光束锁定当前主电塔，切塔即可「闪避反制」白嫖 +0.25 格电，否则封塔 4.2s；
-// 5) 铁拳冲锋与极限弹反：破盾清醒/三阶狂暴冲锋压门举 32 伤重锤，精准弹反震退 0.20（轰回铜排区！）+ 眩晕易伤 + 回电 0.50 格。
+// 第六关「宿管室 · 终局大考（404.13）」：三幕贯穿全程的首领战「404 宿管长」，有机融合前五关全部核心机制并新增五大招牌机制：
+// 1) 三幕全程结构：第 14 秒破门登场，68%/36% 退幕展开总闸绝对力场并催阵 2.8s 遥控增援，终局击倒宿管长瞬间触发「总闸殉爆」清场直接获胜（零垃圾清怪时间，斩杀瞬间不发不可消费的终局赏金）；
+// 2) 高压铁壁护盾（620 / 560）：未破盾前本体仅受 30% 伤害，普通平 A 破盾倍率压至 0.75 / 门顶 0.90，必须留中段铜排合闸（键 X）造成 640 破盾伤一击击碎；
+// 3) 熄灯点名（严格冷却不连发）：3.2s 读条、470 打断阈值，打断奖眩晕易伤+零件+回电；放任完成则回血 260（受阶段上限约束）+随从亢奋 4.0s+封锁主塔 4.5s+抽走 0.35 格应急电；
+// 4) 查寝强光锁塔（一阶后期起全阶段高频）：2.0s 红警光束锁定当前主电塔，切塔即可「闪避反制」+0.22 格电，否则封塔 4.0s；退幕中仍按 7.5s 冷却催阵锁塔；
+// 5) 铁拳冲锋与极限弹反：冲锋免疫普通减速（仅吃电网强控/眩晕/震爆/铜排），压门举 34 伤重锤，精准弹反轰退 0.22 至铜排区 + 眩晕 1.85s + 易伤 3.2s + 回电 0.50 格；三阶震爆击退减半抗风筝。
 // 所有阶段阈值、技能冷却、召唤编队与资源奖励严格遵循固定步 60Hz，可 100% 离线复核重放。
 (function (root, make) {
   const warden = make();
@@ -1652,28 +1672,28 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
     { at: 0,   name: '总控异响', cue: '宿管室铁门震颤 · 14 秒后 404 宿管长破门查寝！' },
     { at: 14,  name: '一阶 · 巡楼清查', cue: '404 宿管长破门！打断「熄灯点名」，速攒 45 零件装配门顶炮台！' },
     { at: 50,  name: '二阶 · 总闸过载', cue: '护盾+停电+强光锁塔！踏上铜排合闸破盾，遇红线锁塔立刻切塔闪避！' },
-    { at: 86,  name: '三阶 · 终焉查寝', cue: '宿管长狂暴冲锋！弹反重锤轰回铜排，击倒它即刻终结长夜！' }
+    { at: 92,  name: '三阶 · 终焉查寝', cue: '宿管长狂暴冲锋！弹反重锤轰回铜排，击倒它即刻终结长夜！' }
   ];
 
-  // 三套终局随机增援流派（第 45 秒揭示，保证重玩体验且同种子一致）
+  // 三套终局随机增援流派（第 42 秒揭示，保证重玩体验且同种子一致）
   const channels = {
     armor:   { name: '铁壁巡防', tag: '铁壁巡防', cue: '重甲护卫偏多 · 优先炽光熔甲与铜排破盾，门前注意弹反重锤' },
     blitz:   { name: '急哨围剿', tag: '急哨围剿', cue: '红帽与尖啸密集 · 留好连锁电网与震荡波清护卫，谨防强光锁塔' },
     stagger: { name: '断电袭扰', tag: '断电袭扰', cue: '啃线者与尖啸协同 · 优先点杀啃线保应急电，借闪避与弹反回电' }
   };
 
-  // 第六关应急电池（绑定宿管长阶段拉闸与多维高技巧回电）
+  // 第六关应急电池（绑定宿管长阶段拉闸与多维高技巧回电，404.13 收紧自然回充）
   const grid = {
     maxBattery: 3,
-    startBattery: 1.80,
-    regenRate: 1 / 11.8,
-    drainRate: 0.36,
+    startBattery: 1.68,
+    regenRate: 1 / 14.2,
+    drainRate: 0.42,
     tripPenalty: 1.0,
     counterBonus: 0.35,
     parryBonus: 0.50,
     interruptBonus: 0.40,
-    bossBreakBonus: 0.45,
-    dodgeBonus: 0.25,
+    bossBreakBonus: 0.30,
+    dodgeBonus: 0.22,
     blackouts: []
   };
 
@@ -1689,7 +1709,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
     damage: 118,
     armor: 170,
     bossDamage: 260,
-    bossShieldDamage: 540,
+    bossShieldDamage: 640,
     stun: 1.45,
     bossStun: 1.75
   };
@@ -1706,11 +1726,11 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         burstName: '贯通炽光束',
         period: [0.25, 0.25],
         ramp: [[11, 17, 23], [14, 21, 28]],
-        vuln: 1.35,
+        vuln: 1.32,
         vulnSec: 1.50,
-        slowSec: 0.42,
-        burst: [175, 220],
-        burstLinks: 4,
+        slowSec: 0.50,
+        burst: [172, 220],
+        burstLinks: 5,
         burstVulnSec: 3.0
       },
       mortar: {
@@ -1720,74 +1740,87 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         burstName: '高压震荡波',
         period: [2.56, 1.94],
         radius: 0.18,
-        hit: [50, 82],
+        hit: [38, 56],
         leechBonus: 1.75,
-        bossBonus: 2.85,
-        repel: [0.068, 0.118],
-        stun: [0.42, 0.78],
+        bossBonus: 2.38,
+        repel: [0.045, 0.076],
+        stun: [0.27, 0.48],
         burst: [80, 124],
         burstMinP: 0.20,
-        burstRepel: 0.22,
-        burstStun: 1.25
+        burstRepel: 0.15,
+        burstStun: 0.88
       }
     }
   };
 
-  // 首领「404 宿管长」核心参数（三幕全程贯穿 + 5 大标志性机制，全部配置化）
+  // 首领「404 宿管长」核心参数（三幕全程贯穿 + 5 大标志性机制，404.13-r2 终局难度定型）
   const bossConfig = {
     name: '404 宿管长',
     spawnAt: 14.0,
-    hp: 4650,
-    walk: 42.5,           // 沉重压迫步伐
-    p3WalkScale: 0.72,    // 三阶狂暴提速
-    chargeSpeed: 2.05,    // 铁拳冲锋提速倍率（冲向门前逼玩家极限弹反！）
-    chargeSec: 2.8,       // 单次铁拳冲锋时长
-    p3ChargeCD: 15.0,     // 三阶周期再冲锋
-    dmg: 32,              // 破门重锤伤害
-    wind: 1.60,           // 重锤蓄力弹反窗口
+    hp: 6500,
+    walk: 32.5,           // 沉重压迫步伐
+    p3WalkScale: 0.65,    // 三阶狂暴提速
+    chargeSpeed: 2.45,    // 铁拳冲锋提速倍率（冲锋期免疫普通减速，逼玩家极限弹反！）
+    chargeSec: 3.4,       // 单次铁拳冲锋时长
+    p3ChargeCD: 10.5,     // 三阶周期再冲锋
+    dmg: 34,              // 破门重锤伤害
+    wind: 1.45,           // 重锤蓄力弹反窗口
     rest: 2.30,
-    bounty: 40,
+    bounty: 0,            // 击倒即触发总闸殉爆胜利，不再发放无法消费的终局结算赏金
     stopAt: 0.88,
-    phase2Ratio: 0.66,    // 66% 触发一幕退幕充能 -> 二阶总闸过载
-    phase3Ratio: 0.33,    // 33% 触发二幕退幕充能 -> 三阶终焉查寝
-    retreatP: [0.14, 0.16],
-    retreatMinSec: [8.5, 8.0],
-    retreatFloorAt: [52.0, 90.0], // 保证二阶正面战 >= 52s、三阶终焉战 >= 90s 开启，杜绝提前秒杀！
-    shieldHP: [0, 480, 400],
-    shieldArmor: 0.42,    // 有护盾时本体受非破盾伤害降至 42%（强推铜排双倍破盾！）
-    shieldBounty: 18,
-    castPeriod: [15.0, 14.0, 11.5],
-    castSec: 3.7,
-    castBreakDmg: 230,
-    castHeal: 150,
-    castBounty: 14,
-    castStun: 1.75,
-    castVuln: 3.2,
-    castJamSec: 3.2,      // 点名未打断附加封锁当前主塔 3.2 秒！
-    jamPeriod: [20.0, 16.5, 13.5], // 查寝强光锁塔间隔
-    jamWarnSec: 2.5,      // 2.5 秒红警光束预警：切走主电即闪避反制！
-    jamLockSec: 3.6,      // 未切塔则封锁该塔 3.6 秒！
+    phase2Ratio: 0.68,    // 68% 触发一幕退幕充能 -> 二阶总闸过载
+    phase3Ratio: 0.36,    // 36% 触发二幕退幕充能 -> 三阶终焉查寝
+    retreatP: [0.20, 0.24],
+    retreatMinSec: [5.5, 5.0],
+    retreatFloorAt: [50.0, 92.0], // 保证二阶正面战 >= 50s、三阶终焉战 >= 92s 开启，对齐 105~128s 高潮决战！
+    shieldHP: [0, 620, 560],
+    shieldArmor: 0.30,    // 有护盾时本体受非破盾伤害降至 30%（强推铜排一击破盾！）
+    shieldBounty: 12,
+    castPeriod: [14.0, 12.0, 10.0],
+    castSec: 3.2,
+    castBreakDmg: 470,    // 单座满热机炽光炮 II 阶 3.2s 平 A（444）打不满，必须锁敌+大招/铜排/超载/多塔协火打断
+    castHeal: 260,
+    castBounty: 8,
+    castStun: 1.55,
+    castVuln: 2.8,
+    castJamSec: 4.5,      // 点名未打断附加封锁当前主塔 4.5 秒！
+    castDrain: 0.35,      // 点名未完成额外抽走 0.35 格应急电
+    castHaste: 4.0,       // 点名未完成随从亢奋 4.0 秒
+    retreatHaste: 2.8,    // 退幕力场瞬间催阵场上全部存活护卫 2.8 秒
+    retreatJamCD: 7.5,    // 退幕期间查寝强光锁塔冷却
+    jamPeriod: [17.0, 12.5, 10.0], // 查寝强光锁塔间隔
+    jamWarnSec: 2.0,      // 2.0 秒红警光束预警：切走主电即闪避反制！
+    jamLockSec: 4.0,      // 未切塔则封锁该塔 4.0 秒！
+    jamFromP: 0.28,       // 一阶后期即启用锁塔冷却
     blackoutWarn: 4.5,
     blackoutSec: 6.0,
-    p3BlackoutCD: 22.0
+    p3BlackoutCD: 15.0
   };
 
-  // 第六关 6 轮增援编队（与三幕完美咬合：第 1/2/4/5 轮手动双闸，第 3/6 轮自动合流；Boss 击倒即全屏殉爆清场！）
+  // 第六关 6 轮增援编队（与 [50s, 92s] 新三幕咬合：第 1/2/4/5 轮手动双闸，第 3/6 轮自动合流；Boss 击倒即全屏殉爆清场！）
   const layout = {
-    rounds: 6, channels, revealAt: 46, delay: 5, crush: 0.30, spacing: 0.33, secondRow: 0.60, practiceRate: 0.65,
+    rounds: 6, channels, revealAt: 42, delay: 5, crush: 0.30, spacing: 0.33, secondRow: 0.60, practiceRate: 0.65,
     gapOptions: [0, 0.35, 0.7], rightOffset: 0.14, reset: 0.35,
     scouts: [[0.8, 'left', 's'], [2.2, 'right', 's'], [4.5, 'left', 'r'], [6.4, 'right', 'r']],
     opening: [
       { times: [10, 15],     pair: ['r6', 's3+x1'] },
-      { times: [30, 35],     pair: ['r7*+l1', 'b1+x1'] },
-      { times: [46, 48.5],   pair: ['r8*+h1', 'b1*+l1'], auto: true, offset: 2.5 },
-      { times: [61, 66],     pair: ['b1*+x1', 'r8*+h1'] }
+      { times: [28, 33],     pair: ['r6*+l1', 'b1+x1'] },
+      { times: [43, 45.5],   pair: ['r6*+h1', 'b1*+l1'], auto: true, offset: 2.5 },
+      { times: [57, 62],     pair: ['b1*+x1+l1', 'r6*+h1'] }
     ],
     endings: {
-      armor:   [{ times: [82, 87], pair: ['b2*+l1', 'r8*+x1'] }, { times: [101, 103.5], pair: ['b2*+h1', 'r9*+l1'], auto: true, offset: 2.4 }],
-      blitz:   [{ times: [82, 87], pair: ['r9*+h1', 'r8*+x1'] }, { times: [101, 103.5], pair: ['r10*+l1', 'r9*+h1'], auto: true, offset: 2.4 }],
-      stagger: [{ times: [82, 87], pair: ['l2+h1',  'r8*+x1'] }, { times: [101, 103.5], pair: ['b1*+h1+l1', 'r9*+h1'], auto: true, offset: 2.4 }]
+      armor:   [{ times: [76, 81], pair: ['b2*+l1', 'r7*+x1'] }, { times: [97, 99.5], pair: ['b2*+h1+l1', 'r8*+l1'], auto: true, offset: 2.3 }],
+      blitz:   [{ times: [76, 81], pair: ['r8*+h1', 'r7*+x1+l1'] }, { times: [97, 99.5], pair: ['r9*+l1', 'r8*+h1'], auto: true, offset: 2.3 }],
+      stagger: [{ times: [76, 81], pair: ['l2+h1', 'r7*+x1'] }, { times: [97, 99.5], pair: ['b2*+h1+l1', 'r8*+h1'], auto: true, offset: 2.3 }]
     }
+  };
+
+  // 第六关专属经济收紧（严禁改动 base 前 5 关数值）
+  const economy = {
+    income: 0.30,
+    repair: 26,
+    repairHP: 20,
+    repairCD: 12
   };
 
   function rules(base) {
@@ -1795,6 +1828,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       ...base,
       level: 6,
       boss: bossConfig,
+      economy: { ...base.economy, ...economy },
       grid,
       coil,
       top: topConfig,
@@ -1887,7 +1921,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
 
     let bossEnt = null;
     let castCD = 12.0;
-    let jamCD = 15.0;
+    let jamCD = bCfg.jamPeriod[0];
+    let retreatJamCD = 0;
     let p3ChargeCD = 13.0;
     let blackoutSeq = 0;
     let blackoutTimer = 0;
@@ -1980,7 +2015,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       }
     }
 
-    // 吸收 Boss 伤害（退幕绝对力场免伤 + 护盾双倍破盾 + 阶段锁血触发退幕 + 严格打断冷却重置）
+    // 吸收 Boss 伤害（退幕绝对力场免伤 + 护盾铜排一击破盾 + 阶段锁血触发退幕 + 严格打断冷却重置）
     function onBossHit(e, amount, source, isBurst, shieldBonus = 1) {
       if (!bossEnt || e.id !== bossEnt.id || e.hp <= 0) return { actual: 0, killed: false };
       if (boss.retreat > 0 || boss.transition > 0) {
@@ -1998,13 +2033,6 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         if (boss.shield === 0) {
           shieldBrokenNow = true;
           v.bossShieldsBroken++;
-          e.stun = Math.max(e.stun, bCfg.castStun);
-          e.vuln = Math.max(e.vuln || 0, bCfg.castVuln);
-          // 破盾清醒后触发铁拳冲锋压门，逼玩家打极限弹反！
-          boss.chargeBoost = bCfg.chargeSec;
-          earn(bCfg.shieldBounty);
-          onBonus('bossBreak');
-          emit('bossBreak', { arg: 'shield', enemy: e, amount: bCfg.shieldBounty });
         } else {
           rem = Math.round(rem * bCfg.shieldArmor);
         }
@@ -2019,9 +2047,24 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       e.hp -= actual;
       boss.hp = e.hp;
 
+      if (shieldBrokenNow) {
+        if (e.hp > 0) {
+          e.stun = Math.max(e.stun, bCfg.castStun);
+          e.vuln = Math.max(e.vuln || 0, bCfg.castVuln);
+          // 破盾清醒后触发铁拳冲锋压门，逼玩家打极限弹反！
+          boss.chargeBoost = bCfg.chargeSec;
+          earn(bCfg.shieldBounty);
+          onBonus('bossBreak');
+          emit('bossBreak', { arg: 'shield', enemy: e, amount: bCfg.shieldBounty });
+        } else {
+          // 破盾同帧致死：贯彻裁决 B，斩杀瞬间不发放花不掉的破盾赏金
+          emit('bossBreak', { arg: 'shield', enemy: e, amount: 0 });
+        }
+      }
+
       // 「熄灯点名」蓄力打断检测（修复连发 Bug：打断瞬间严格重置 castCD！）
       if (boss.casting > 0 && e.hp > 0) {
-        boss.castTaken += actual + (shieldBrokenNow ? 180 : 0);
+        boss.castTaken += actual;
         if (boss.castTaken >= bCfg.castBreakDmg || source === 'coil' || isBurst) {
           boss.casting = 0;
           boss.castTaken = 0;
@@ -2037,7 +2080,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         }
       }
 
-      // 血量触及 66% / 33% 阈值 -> 启动退幕总闸充能（绝不让 Boss 40 秒内蒸发！）
+      // 血量触及 68% / 36% 阈值 -> 启动退幕总闸充能（绝不让 Boss 过快蒸发！）
       if (boss.phase === 1 && e.hp <= p2Floor) startRetreat(2);
       else if (boss.phase === 2 && e.hp <= p3Floor) startRetreat(3);
 
@@ -2057,18 +2100,25 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       boss.jamWarn = 0;
       boss.jamTarget = '';
       boss.chargeBoost = 0;
+      retreatJamCD = 0;
       bossEnt.cast = 0;
       bossEnt.wind = 0;
       bossEnt.stun = 0;
       bossEnt.p = bCfg.retreatP[idx];
       if (s.lock === bossEnt.id) s.lock = 0;
-      emit('bossRetreat', { index: nextPhase, enemy: bossEnt, remaining: Number(span.toFixed(1)) });
+      // 力场催阵：退幕瞬间向场上全部存活护卫施加 2.8s 亢奋，逼玩家边清怪边防锁塔
+      const allies = s.enemies.filter(x => x.hp > 0 && x.id !== bossEnt.id);
+      for (const a of allies) a.haste = Math.max(a.haste || 0, bCfg.retreatHaste);
+      emit('bossRetreat', { index: nextPhase, enemy: bossEnt, remaining: Number(span.toFixed(1)), targets: allies, haste: bCfg.retreatHaste });
     }
 
     function finishRetreat() {
       const nextPhase = boss.nextPhase;
       boss.nextPhase = 0;
       boss.retreat = 0;
+      boss.jamWarn = 0;
+      boss.jamTarget = '';
+      retreatJamCD = 0;
       if (!bossEnt || !nextPhase) return;
       boss.phase = nextPhase;
       v.bossPhase = nextPhase;
@@ -2078,7 +2128,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       bossEnt.shield = boss.shield;
       s.stage = Math.max(s.stage, nextPhase);
       castCD = nextPhase === 2 ? 10.5 : 8.5;
-      jamCD = nextPhase === 2 ? 7.5 : 6.0;
+      jamCD = bCfg.jamPeriod[nextPhase - 1];
       if (nextPhase === 3) {
         bossEnt.walk = bCfg.walk * bCfg.p3WalkScale;
         bossEnt.rage = true;
@@ -2095,10 +2145,10 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       if (!bossEnt || e.id !== bossEnt.id) return false;
       v.bossParries++;
       boss.chargeBoost = 0;
-      // 极限弹反直接把宿管长轰退 0.20（正好退回中段高压铜排区方便接合闸！）
-      e.p = Math.max(0.36, e.p - 0.20);
-      e.stun = Math.max(e.stun, 1.80);
-      e.vuln = Math.max(e.vuln || 0, 3.0);
+      // 极限弹反直接把宿管长轰退 0.22（轰回中段高压铜排区方便接合闸！）
+      e.p = Math.max(0.36, e.p - 0.22);
+      e.stun = Math.max(e.stun, 1.85);
+      e.vuln = Math.max(e.vuln || 0, 3.2);
       onBonus('parry');
       emit('bossParry', { enemy: e, dmg: bCfg.dmg });
       return true;
@@ -2111,7 +2161,11 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       boss.hp = 0;
       boss.shield = 0;
       boss.casting = 0;
+      boss.castTaken = 0;
+      boss.castName = '';
       boss.retreat = 0;
+      boss.transition = 0;
+      boss.chargeBoost = 0;
       boss.jamWarn = 0;
       boss.jamTarget = '';
       boss.jammed.nail = boss.jammed.arc = boss.jammed.top = 0;
@@ -2122,12 +2176,13 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         darkLeft = 0;
         emit('blackoutOff', { index: blackoutSeq });
       }
+      darkLeft = 0;
       blackoutTimer = 0;
       g.warning = 0;
       emit('bossDie', { enemy: e });
     }
 
-    // 铜排合闸放电：独立供电（跳闸/停电期间都能合闸！），命中 Boss 时触发双倍破盾 + 强力眩晕！
+    // 铜排合闸放电：独立供电（跳闸/停电期间都能合闸！），命中 Boss 时触发 640 伤一击破盾 + 强力眩晕！
     function discharge() {
       if (q.reset > 0) return '配电闸正在复位';
       if (q.charge <= 0) return '配电箱无电，击倒黄衣电瓶工充能';
@@ -2260,7 +2315,9 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         if (e.type !== 'warden') calm(e);
         if (e.wind) { e.wind = 0; v.stuns++; }
         const isBoss = e.type === 'warden';
-        e.p = Math.max(0.05, e.p - (isBoss ? bp.burstRepel * 0.55 : bp.burstRepel));
+        // 三阶抗击退保护：震爆炮大招对三阶宿管长击退距离减半，防止无限风筝抹杀门前冲锋
+        const repelScale = isBoss && boss.phase === 3 ? 0.50 : 1;
+        e.p = Math.max(0.05, e.p - (isBoss ? bp.burstRepel * 0.55 * repelScale : bp.burstRepel));
         e.stun = Math.max(e.stun, isBoss ? bp.burstStun * 0.85 : bp.burstStun);
         v.topRepels++;
         const bDmg = Math.round(bp.burst[lv] * (isBoss ? (bp.bossBonus || 1) : e.type === 'leech' ? (bp.leechBonus || 1) : 1));
@@ -2307,7 +2364,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       for (const e of targets) {
         const isBoss = e.type === 'warden';
         if (powered && e.wind && (!isBoss || top.level >= 2)) { e.wind = 0; v.stuns++; }
-        const repel = bp.repel[lv] * (powered ? 1 : 0.45) * (isBoss ? (boss.shield > 0 ? 0.22 : 0.45) : 1);
+        const repelScale = isBoss && boss.phase === 3 ? 0.50 : 1;
+        const repel = bp.repel[lv] * (powered ? 1 : 0.45) * (isBoss ? (boss.shield > 0 ? 0.22 : 0.45) : 1) * repelScale;
         const stun = bp.stun[lv] * (powered ? 1 : 0.45) * (isBoss ? (boss.shield > 0 ? 0 : 0.62) : 1);
         e.p = Math.max(0.05, e.p - repel);
         if (stun > 0) e.stun = Math.max(e.stun, stun);
@@ -2317,13 +2375,24 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       }
     }
 
+    function tickJamWarn() {
+      if (boss.jamWarn <= 0) return;
+      boss.jamWarn = Math.max(0, boss.jamWarn - dt);
+      if (boss.jamWarn === 0) {
+        const tgt = boss.jamTarget;
+        boss.jamTarget = '';
+        if (tgt) jamTower(tgt, bCfg.jamLockSec);
+        jamCD = bCfg.jamPeriod[Math.max(0, boss.phase - 1)];
+      }
+    }
+
     function step() {
       // 0. 炮塔电磁封锁倒计时
       for (const id of ['nail', 'arc', 'top']) {
         if (boss.jammed[id] > 0) boss.jammed[id] = Math.max(0, boss.jammed[id] - dt);
       }
 
-      // 1. 宿管长破门登场（t >= 10s）
+      // 1. 宿管长破门登场（t >= 14s）
       if (!boss.alive && !boss.defeated && s.time >= bCfg.spawnAt) {
         bossEnt = spawnBossEnemy();
         boss.id = bossEnt.id;
@@ -2343,6 +2412,20 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         boss.hp = bossEnt.hp;
         if (boss.retreat > 0) {
           boss.retreat = Math.max(0, boss.retreat - dt);
+          tickJamWarn();
+          // 机制 D 续：退幕期不再挂机，按 7.5s 冷却仍会发动查寝强光锁塔，逼玩家边清催阵护卫边切塔
+          retreatJamCD = Math.max(0, retreatJamCD - dt);
+          if (boss.retreat > 1.5 && boss.jamWarn <= 0 && retreatJamCD <= 0 && !(bossEnt.stun > 0)) {
+            const candidate = s.priority;
+            if (candidate && !isJammed(candidate)) {
+              boss.jamTarget = candidate;
+              boss.jamWarn = bCfg.jamWarnSec;
+              retreatJamCD = bCfg.retreatJamCD;
+              emit('bossJamWarn', { arg: candidate, remaining: boss.jamWarn, enemy: bossEnt, retreat: true });
+            } else {
+              retreatJamCD = 1.0;
+            }
+          }
           if (boss.retreat === 0) finishRetreat();
         } else if (boss.transition > 0) {
           boss.transition = Math.max(0, boss.transition - dt);
@@ -2361,14 +2444,19 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
               bossEnt.cast = 0;
               v.bossCastsDone++;
               const pFloor = boss.phase === 2 ? Math.ceil(bCfg.hp * bCfg.phase2Ratio) : boss.phase === 3 ? Math.ceil(bCfg.hp * bCfg.phase3Ratio) : bCfg.hp;
-              const cap = boss.phase === 1 ? bCfg.hp : Math.min(bCfg.hp, pFloor + 480);
+              // 回血受当前阶段上限约束，绝不越过退幕阈值造成重复退幕死循环
+              const cap = boss.phase === 1 ? bCfg.hp : pFloor;
               const heal = Math.min(bCfg.castHeal, Math.max(0, cap - bossEnt.hp));
               bossEnt.hp += heal;
               boss.hp = bossEnt.hp;
               const allies = s.enemies.filter(x => x.hp > 0 && x.id !== bossEnt.id);
-              for (const a of allies) a.haste = Math.max(a.haste || 0, 3.0);
-              // 点名未打断还会短暂电磁封锁当前主电塔！
+              for (const a of allies) a.haste = Math.max(a.haste || 0, bCfg.castHaste);
+              // 点名未完成：封锁当前主塔 4.5s 并额外抽走 0.35 格应急电（钳制下限 0）！
               jamTower(s.priority, bCfg.castJamSec);
+              const drop = Math.min(g.battery, bCfg.castDrain);
+              g.battery = Math.max(0, g.battery - bCfg.castDrain);
+              v.batteryDrained += drop;
+              if (drop > 0) emit('cellDrop', { arg: 'cast', amount: Number(drop.toFixed(2)) });
               emit('bossCastDone', { enemy: bossEnt, amount: heal, targets: allies });
               castCD = bCfg.castPeriod[boss.phase - 1];
             }
@@ -2383,16 +2471,9 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
             }
           }
 
-          // 机制 B：查寝强光锁塔（2.2s 红警光束预警 -> 切塔闪避回电 / 不切则封塔 4.2s！）
-          if (boss.jamWarn > 0) {
-            boss.jamWarn = Math.max(0, boss.jamWarn - dt);
-            if (boss.jamWarn === 0) {
-              const tgt = boss.jamTarget;
-              boss.jamTarget = '';
-              if (tgt) jamTower(tgt, bCfg.jamLockSec);
-              jamCD = bCfg.jamPeriod[boss.phase - 1];
-            }
-          } else if (boss.phase >= 2 && !(bossEnt.stun > 0) && boss.casting <= 0) {
+          // 机制 C：查寝强光锁塔（一阶后期 p>=0.28 即启用；2.0s 红警预警 -> 切塔闪避回电 / 不切则封塔 4.0s！）
+          tickJamWarn();
+          if (boss.jamWarn <= 0 && boss.phase >= 1 && bossEnt.p >= bCfg.jamFromP && !(bossEnt.stun > 0) && boss.casting <= 0) {
             jamCD -= dt;
             if (jamCD <= 0) {
               const candidate = s.priority;
@@ -2581,7 +2662,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       const frenzy = !burst && !ignoreFrenzy && e.haste > 0 ? (cfg.enemies.howler.frenzyArmor ?? 1) : 1;
       const amount = Math.round(raw * vuln * frenzy);
       if (e.type === 'warden' && bossCtrl) {
-        const shieldBonus = id === 'top' ? (s.top?.type === 'mortar' ? 1.45 : 1.35) : burst ? 1.30 : 1;
+        const shieldBonus = burst ? 1.15 : id === 'top' ? 0.90 : 0.75;
         const r = bossCtrl.onBossHit(e, amount, id, burst, shieldBonus);
         if (burst) s.stats.burstDamage += r.actual;
         s.stats.damage[id] = (s.stats.damage[id] || 0) + r.actual;
@@ -2801,7 +2882,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           if (burst) e.netSlow = Math.max(e.netSlow || 0, sSec);
         }
         if (e.type === 'warden' && bossCtrl) {
-          const shieldBonus = id === 'nail' && burst ? 1.35 : 1;
+          const shieldBonus = burst ? 1.15 : 0.75;
           const r = bossCtrl.onBossHit(e, amount, id, burst, shieldBonus);
           if(burst)s.stats.burstDamage+=r.actual;
           s.stats.damage[id] += r.actual;
@@ -2824,8 +2905,10 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       if(s.lock===e.id)s.lock=0;
       s.fallen++;
       s.stats.kills[e.type]=(s.stats.kills[e.type]||0)+1;
-      const bounty=cfg.enemies[e.type].bounty;
-      earn(bounty);
+      // 第六关击倒 404 宿管长即刻触发总闸殉爆直胜，Boss 自身与殉爆清场随从不再发放无法消费的终局结算零件赏金
+      const noFinalBounty = id === 'bossDie' || (e.type === 'warden' && bossCtrl);
+      const bounty = noFinalBounty ? 0 : cfg.enemies[e.type].bounty;
+      if (bounty > 0) earn(bounty);
       emit('kill',{enemy:e,bounty,id,burst,...(interrupted?{interrupted:true}:{})});
       if(gates && e.type!=='warden')gates.killed(e);
       if(e.type==='battery' && coil)coil.recover();
@@ -3010,8 +3093,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           } else {
             const pace = e.type === 'howler' && !e.howled && e.p < d.triggerAt ? d.entryPace : (e.type === 'warden' && s.boss?.chargeBoost > 0 ? cfg.boss.chargeSpeed : 1);
             const boost = e.haste ? cfg.enemies.howler.speedUp : 1;
-            // 尖啸亢奋期间抵抗普通电弧平 A 减速，必须提前打断尖啸、用主炮「连锁电网」强控，或靠超载/反击救场。
-            const drag = e.netSlow > 0 ? cfg.guns.arc.slow : e.haste > 0 ? 1 : (e.slow > 0 ? cfg.guns.arc.slow : 1);
+            // 尖啸亢奋与宿管长铁拳冲锋期间抵抗普通电弧平 A 减速，必须靠主炮「连锁电网」强控、眩晕、震爆击退或铜排/弹反应对。
+            const drag = e.netSlow > 0 ? cfg.guns.arc.slow : (e.type === 'warden' && s.boss?.chargeBoost > 0) ? 1 : e.haste > 0 ? 1 : (e.slow > 0 ? cfg.guns.arc.slow : 1);
             const motion = dt / e.walk * pace * drag * boost;
             const limit = e.type === 'warden' ? cfg.boss.stopAt : e.type === 'leech' ? Math.min(front[k], d.siphonAt) : front[k];
             // 归队、眩晕和追尾仅暂停后排前进。只有反击、超载和震爆炮能主动推退敌人。
@@ -5063,17 +5146,22 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           shake = Math.max(shake, 7.2);
           waves.push({ x: bp.x, y: bp.cy, r: 22, max: 260, color: gold, t: now, life: .66, hollow: false });
           burst(bp.x, bp.cy, gold, 28, 1.25);
-          label(200, Math.max(84, bp.cy + 22), '总闸绝对力场 · 速清护卫！', '#ffd468', true);
+          // 力场催阵波纹：向全部存活护卫扩散红警亢奋环（顶栏 #bossHud 与 #announcement 已承载文案，不叠加画布长飘字）
+          const escorts = ev.targets || [];
+          for (const a of escorts) {
+            const ap = point(a);
+            waves.push({ x: ap.x, y: ap.cy, r: 10, max: 62, color: red, t: now, life: .52, hollow: true });
+            burst(ap.x, ap.cy, red, 8, .6);
+          }
           break;
         }
         case 'bossJamWarn': {
-          const bp = pt || { x: 200, y: H * .44, cy: H * .40 };
           audio.play('bossJamWarn', 0, 1.04);
           const tx = ev.arg === 'nail' ? 58 : ev.arg === 'arc' ? 342 : 200;
           const ty = ev.arg === 'top' ? doorY - 22 : base - 52;
           waves.push({ x: tx, y: ty, r: 58, max: 14, color: red, t: now, life: .52, hollow: true });
           burst(tx, ty, red, 12, .7);
-          label(tx, ty - 28, '⚠ 强光锁塔 · 切塔闪避！', '#ff8c72', true);
+          // 顶栏 #bossHud 与避开光束轴的常驻短标已承载预警，不再横跨激光束弹出长飘字
           break;
         }
         case 'bossJam': {
@@ -5093,7 +5181,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           waves.push({ x: tx, y: ty, r: 16, max: 120, color: aqua, t: now, life: .48, hollow: false });
           burst(tx, ty, aqua, 22, 1.15);
           burst(tx, ty, gold, 12, .9);
-          label(tx, ty - 34, '⚡ 闪避反制！+0.25电', '#96fff4', true);
+          label(tx, ty - 34, '⚡ 闪避反制！+0.22电', '#96fff4', true);
           break;
         }
         case 'bossCharge': {
@@ -5102,7 +5190,6 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           shake = Math.max(shake, 6.2);
           waves.push({ x: bp.x, y: bp.cy, r: 20, max: 190, color: red, t: now, life: .52, hollow: true });
           burst(bp.x, bp.cy, red, 22, 1.2);
-          label(200, Math.max(96, bp.cy - 32), '⚠ 铁拳冲锋 · 备好弹反！', '#ff9472', true);
           break;
         }
         case 'bossSpawn': {
@@ -5113,7 +5200,6 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           for (let k = 0; k < 2; k++) waves.push({ x: bp.x, y: bp.cy, r: 22 + k * 24, max: 320, color: k ? gold : red, t: now + k * .08, life: .72, hollow: false });
           burst(bp.x, bp.cy, red, 36, 1.4);
           burst(bp.x, bp.cy, gold, 18, 1.15);
-          label(200, Math.max(82, bp.cy - 28), '404 宿管长 破门登场！', '#ff8c72', true);
           break;
         }
         case 'bossPhase': {
@@ -5123,7 +5209,6 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           bossFlash = .72;
           for (let k = 0; k < 2; k++) waves.push({ x: bp.x, y: bp.cy, r: 24 + k * 22, max: 340, color: ev.index === 3 ? red : arcBlue, t: now + k * .08, life: .72, hollow: false });
           burst(bp.x, bp.cy, ev.index === 3 ? red : arcBlue, 38, 1.45);
-          label(200, Math.max(84, bp.cy - 34), ev.index === 2 ? '二阶 · 总闸过载！' : '三阶 · 终焉查寝！', ev.index === 3 ? '#ff7d66' : '#aef8ff', true);
           break;
         }
         case 'bossShield': {
@@ -5138,7 +5223,6 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           audio.play('bossCast', 0, 1.02);
           waves.push({ x: bp.x, y: bp.cy, r: 120, max: 26, color: gold, t: now, life: .62, hollow: true });
           burst(bp.x, bp.cy, gold, 18, .9);
-          label(200, Math.max(90, bp.cy - 36), '⚠ 熄灯点名 · 集火/合闸打断！', '#ffd468', true);
           break;
         }
         case 'bossBreak': {
@@ -5151,12 +5235,13 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
             for (let k = 0; k < 2; k++) waves.push({ x: bp.x, y: bp.cy, r: 20 + k * 24, max: 280, color: k ? gold : '#e4ffff', t: now + k * .06, life: .62, hollow: false });
             burst(bp.x, bp.cy, '#e4ffff', 42, 1.55);
             burst(bp.x, bp.cy, gold, 22, 1.3);
-            label(200, Math.max(86, bp.cy - 36), '护盾击碎！易伤 +' + (ev.amount || 18) + '零件', '#e4ffff', true);
+            const amt = ev.amount ?? 12;
+            label(200, Math.min(doorY - 26, bp.y + 18), amt > 0 ? '护盾击碎！易伤 +' + amt + '零件' : '护盾击碎！', '#e4ffff', true);
           } else {
             waves.push({ x: bp.x, y: bp.cy, r: 18, max: 220, color: aqua, t: now, life: .58, hollow: false });
             burst(bp.x, bp.cy, aqua, 30, 1.35);
             burst(bp.x, bp.cy, gold, 18, 1.15);
-            label(200, Math.max(88, bp.cy - 36), '打断点名！易伤 +' + (ev.amount || 14) + '零件', aqua, true);
+            label(200, Math.min(doorY - 26, bp.y + 18), '打断点名！易伤 +' + (ev.amount ?? 8) + '零件', aqua, true);
           }
           break;
         }
@@ -5166,7 +5251,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
           shake = Math.max(shake, 5.2);
           waves.push({ x: bp.x, y: bp.cy, r: 22, max: 310, color: red, t: now, life: .72, hollow: false });
           burst(bp.x, bp.cy, red, 26, 1.2);
-          label(200, Math.max(92, bp.cy - 34), '点名完成 · 宿管长回血！', '#ff8c72', true);
+          label(200, Math.max(92, bp.cy - 34), '点名完成 · 回血封塔抽电！', '#ff8c72', true);
           break;
         }
         case 'bossParry': {
@@ -5594,8 +5679,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         circle(x, cy, h * .50, rFrac, '#fff5cc', 2.4);
         ctx.restore();
       } else if (isBoss && !dying && s.boss?.shield > 0) {
-        // 高压铁壁护盾罩：蓝白六角脉冲能量环 + 半透明护盾折射，清晰传达「铜排双倍破盾」！
-        const shMax = s.boss.shieldMax || 480;
+        // 高压铁壁护盾罩：蓝白六角脉冲能量环 + 半透明护盾折射，清晰传达「铜排一击破盾」！
+        const shMax = s.boss.shieldMax || cfg.boss?.shieldHP?.[1] || 620;
         const shFrac = clamp(s.boss.shield / shMax, 0, 1);
         const rx = h * .52, ry = h * .56;
         ctx.save();
@@ -5636,14 +5721,11 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
             oval(x,cy+9,isBoss?38:22,isBoss?13:10,'#361514eb');
             text(isBoss?'极限弹反!':'反击',x,cy+14,14,'#ffdf87');
           }else text(s.counter.toFixed(1)+'s',x,cy+12,12,'#ffb4a8');
-        } else if(isBoss && s.boss?.retreat > 0) {
-          text('绝对力场 ' + s.boss.retreat.toFixed(1) + 's · 清护卫', x, Math.max(20, top - 6), 12, '#ffe078');
         } else if(isBoss && s.boss?.casting > 0) {
           const prog = 1 - s.boss.casting / cfg.boss.castSec;
           circle(x, cy, h * .50, prog, '#ffc247', 3.8);
-          text('熄灯点名 ' + s.boss.casting.toFixed(1) + 's', x, Math.max(18, top - 6), 13, '#ffe078');
-        } else if(isBoss && s.boss?.shield > 0) {
-          text('高压护盾 ' + Math.ceil(s.boss.shield), x, Math.max(18, top - 6), 12, '#aef8ff');
+        } else if(isBoss && (s.boss?.retreat > 0 || s.boss?.shield > 0)) {
+          // 退幕/点名/护盾短标签统一在 drawBossTag() 中置于敌群顶层绘制，避免被前方小怪遮字
         } else if(siphoning) {
           circle(x,cy,h*.45,1,'#ff6b54',2.2);
           text('抽电中！',x,Math.max(14,top-6),12,'#8ef7ff');
@@ -5829,11 +5911,35 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       }
       ctx.restore();
     }
+    function drawBossTag(s) {
+      const b = s.boss;
+      if (!b || !b.alive) return;
+      const e = s.enemies.find(x => x.type === 'warden' && x.hp > 0);
+      if (!e || e.wind) return;
+      const { x, y, h, cy } = point(e);
+      const top = Math.max(13, y - h - 5);
+      const under = !!(s.alert || e.p < 0.28 || top - 10 < Math.max(H * 0.23, 60));
+      let labelTxt = '', tone = '#ffe078', ly = 0;
+      if (b.retreat > 0) {
+        labelTxt = '免伤 ' + b.retreat.toFixed(1) + 's';
+        ly = under ? Math.min(doorY - 26, cy + h * .66 + 13) : Math.max(18, Math.min(top - 6, cy - h * .66 - 6));
+      } else if (b.casting > 0) {
+        labelTxt = '点名 ' + b.casting.toFixed(1) + 's';
+        ly = under ? Math.min(doorY - 26, y + 6) : Math.max(18, Math.min(top - 6, cy - h * .52 - 6));
+      } else if (b.shield > 0) {
+        labelTxt = '护盾 ' + Math.ceil(b.shield);
+        tone = '#aef8ff';
+        ly = under ? Math.min(doorY - 26, cy + h * .62 + 13) : Math.max(18, Math.min(top - 6, cy - h * .62 - 6));
+      }
+      if (!labelTxt) return;
+      oval(x, ly - 4, 34, 9, '#0d090ad4');
+      text(labelTxt, x, ly, 11.5, tone);
+    }
     function drawBossJamOverlay(s) {
       const b = s.boss;
       if (!b) return;
       const posOf = id => id === 'nail' ? { x: 58, y: base - 46 } : id === 'arc' ? { x: 342, y: base - 46 } : { x: 200, y: doorY - 22 };
-      // 1) 2.5 秒查寝强光锁塔红警激光束（从宿管长胸口直指目标炮塔，切塔即可闪避反制！）
+      // 1) 2.0 秒查寝强光锁塔红警激光束（从宿管长胸口直指目标炮塔，切塔即可闪避反制！）
       if (b.jamWarn > 0 && b.jamTarget) {
         const be = s.enemies.find(e => e.type === 'warden' && e.hp > 0);
         const dst = posOf(b.jamTarget);
@@ -5850,8 +5956,11 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
         glow(dst.x, dst.y, 44, red, .62 * pulse);
         circle(dst.x, dst.y, 34, prog, '#ff6852', 3.4);
         ctx.restore();
-        oval(dst.x, dst.y - 36, 42, 11, '#361012eb');
-        text('快切塔 ' + b.jamWarn.toFixed(1) + 's', dst.x, dst.y - 32, 11.5, '#ffda78');
+        // 避开红光激光束中心轴：锁门顶时放左侧安全空位，锁左右塔时偏向外侧上方
+        const lx = b.jamTarget === 'top' ? 124 : b.jamTarget === 'nail' ? 60 : 340;
+        const ly = b.jamTarget === 'top' ? dst.y - 12 : dst.y - 44;
+        oval(lx, ly, 42, 11, '#361012eb');
+        text('快切塔 ' + b.jamWarn.toFixed(1) + 's', lx, ly + 4, 11.5, '#ffda78');
       }
       // 2) 已被电磁瘫痪的炮塔红叉电弧覆盖
       for (const id of ['nail', 'arc', 'top']) {
@@ -6124,7 +6233,18 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
 
       // 4. 满电击杀电瓶工后的地上暂存电瓶（清晰发光蓄电池块 + 5 秒倒计时环）
       if (q.reserve > 0 && reservePos) {
-        const rx = reservePos.x, ry = reservePos.y;
+        let rx = reservePos.x, ry = reservePos.y;
+        // 第六关暂存电瓶与「备电 X.Xs」主动避让宿管长护盾左缘，保持清晰间距
+        if (warden && s.boss?.alive) {
+          const be = s.enemies.find(e => e.type === 'warden' && e.hp > 0);
+          if (be) {
+            const bp = point(be);
+            const padX = bp.h * .64 + 34;
+            if (Math.abs(ry - bp.cy) < bp.h * .72 && Math.abs(rx - bp.x) < padX) {
+              rx = clamp(bp.x - padX, 58, 108);
+            }
+          }
+        }
         const frac = clamp(q.reserve / cfg.coil.reserve, 0, 1);
         glow(rx, ry, 34, aqua, .48 + .15 * Math.sin(now * 12) * scale);
         ctx.fillStyle = '#14222c'; ctx.strokeStyle = '#070f14'; ctx.lineWidth = 2.2;
@@ -6236,6 +6356,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       }
       const howlMarked=(radio||power||blackout)?drawHowlLinks(s):null;
       for(const e of s.enemies.slice().sort((a,b)=>a.p-b.p))enemy(e,s,0,howlMarked?.has(e.id));
+      if (warden && s.boss?.alive) drawBossTag(s);
       if(s.status==='win'){
         const light=clamp((now-ending)/.7,0,1);
         glow(204,15,300,gold,light*.86,H*.85);
@@ -6567,8 +6688,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
 <script>
 (function (root) {
   'use strict';
-  const base = root.DormBalance, E = base.economy, C = base.circuit;
-  let cfg=base;
+  const base = root.DormBalance, C = base.circuit;
+  let cfg=base, E=base.economy;
   const $ = id => document.getElementById(id);
   const text = (id,value) => {
     const el = $(id);
@@ -6647,26 +6768,26 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       text('announcement',ev.index===2?'二阶 · 总闸过载':'三阶 · 终焉查寝');
       $('announcement').hidden=false;
       flagUntil=ev.at+2.2;
-      notice(ev.index===2?'宿管长展开高压铁壁护盾并拉闸！用中段铜排合闸双倍破盾！':'宿管长进入三阶狂暴！保持冷静切三塔与弹反，彻底终结它！');
+      notice(ev.index===2?'宿管长展开高压铁壁护盾并拉闸！用中段铜排合闸一击破盾！':'宿管长进入三阶狂暴！保持冷静切三塔与弹反，彻底终结它！');
     } else if(ev.kind==='bossBreak'){
       notice(ev.arg==='shield'?'高压护盾击碎！宿管长眩晕易伤，获 +'+ev.amount+' 零件与回电！':'成功打断「熄灯点名」！宿管长眩晕易伤，获 +'+ev.amount+' 零件与回电！');
     } else if(ev.kind==='bossCastDone'){
-      notice('熄灯点名完成！宿管长回复血量并加速随从！');
+      notice('熄灯点名完成！宿管长回血、催阵随从、封塔并抽走 0.35 格应急电！');
     } else if(ev.kind==='bossParry'){
       notice('极限弹反成功！重锤震退眩晕，回充应急电！');
     } else if(ev.kind==='bossRetreat'){
       text('announcement','总闸绝对力场 · 速清护卫');
       $('announcement').hidden=false;
       flagUntil=ev.at+2.2;
-      notice('宿管长退守铁窗充能免伤！抓紧清护卫、杀电瓶工蓄电并升级门顶！');
+      notice('宿管长退守铁窗免伤并催阵护卫！抓紧清怪、杀电瓶工蓄电，并切塔闪避退幕锁塔！');
     } else if(ev.kind==='bossJamWarn'){
       const tName=ev.arg==='top'?(game.s.top?.type?cfg.top.blueprints[game.s.top.type].name:'门顶'):ev.arg==='arc'?'电弧塔':'射钉炮';
-      notice('⚠ 强光锁定「'+tName+'」· 2.5 秒内切塔可闪避反制回电！');
+      notice('⚠ 强光锁定「'+tName+'」· 2.0 秒内切塔可闪避反制回电！');
     } else if(ev.kind==='bossJam'){
       const tName=ev.arg==='top'?(game.s.top?.type?cfg.top.blueprints[game.s.top.type].name:'门顶'):ev.arg==='arc'?'电弧塔':'射钉炮';
       notice('「'+tName+'」被电磁干扰瘫痪！立刻切换其他炮塔！');
     } else if(ev.kind==='bossDodge'){
-      notice('⚡ 闪避锁塔反制成功！回充 +0.25 格应急电！');
+      notice('⚡ 闪避锁塔反制成功！回充 +0.22 格应急电！');
     } else if(ev.kind==='bossCharge'){
       notice('⚠ 宿管长发动铁拳冲锋 · 准备门前点击极限弹反！');
     } else if(ev.kind==='bossDie'){
@@ -6702,7 +6823,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       const tag=ev.arg==='interrupt'?'打断尖啸':ev.arg==='bossBreak'?'打断宿管点名':ev.arg==='bossShield'?'击碎宿管护盾':ev.arg==='bossParry'||ev.arg==='parry'?'极限弹反重锤':ev.arg==='dodge'?'闪避强光锁塔':'门闩反击';
       notice(tag+' · 回充 +'+ev.amount.toFixed(2)+' 格应急电！');
     } else if(ev.kind==='cellDrop'){
-      notice('过热跳闸震掉 '+ev.amount.toFixed(1)+' 格应急电！');
+      notice(ev.arg==='cast'?'熄灯点名抽走 '+ev.amount.toFixed(2)+' 格应急电！':'过热跳闸震掉 '+ev.amount.toFixed(1)+' 格应急电！');
     } else if(ev.kind==='discharge'){
       notice(level===6?'高压铜排合闸 · 破盾重击命中 '+ev.targets.length+' 目标！':ev.arg==='instant'?'瞬放合闸 · 铜排高压爆破！':ev.arg==='net'?'铜排封路 · 持续通电 '+cfg.coil.modes.net.duration+' 秒！':'高压脉冲 · 铜排放电命中 '+ev.targets.length+' 只');
     } else if(ev.kind==='charge'){
@@ -6868,7 +6989,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       }else if(s.boss.alive && s.boss.phase===1){
         offer('bossIntro',null,'终极首领 · 404 宿管长破门！','蓄力「熄灯点名」时集火或大招/合闸打断可获易伤+回电；它冲到门前举拳时点它可触发「极限弹反」！',v=>v.stats.bossBreaks>0 || v.stats.bossParries>0 || v.boss.phase>=2,6.0);
       }else if(s.boss.shield>0){
-        offer('bossShieldTip','discharge','二阶高压护盾 · 铜排双倍破盾！（键 X）','等宿管长踏上中段铜排时点右侧合闸，一发直接打穿护盾获 +18 零件与 +0.45 格应急电！',v=>v.stats.bossShieldsBroken>0 || v.boss.shield<=0,6.2);
+        offer('bossShieldTip','discharge','二阶高压护盾 · 铜排一击破盾！（键 X）','等宿管长踏上中段铜排时点右侧合闸，一发直接打穿护盾获 +12 零件与 +0.30 格应急电！',v=>v.stats.bossShieldsBroken>0 || v.boss.shield<=0,6.2);
         markTrained(6);
       }
       if(s.stats.bossShieldsBroken>=1 || s.boss.phase>=2)markTrained(6);
@@ -6893,9 +7014,9 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       }
       if(s.boss.jammed?.[s.priority]>0)return ['red',`当前主塔被电磁封锁 ${s.boss.jammed[s.priority].toFixed(1)}s · 立刻切塔！`];
       if(be?.wind && !s.counter)return ['red','宿管长高举重锤！点它触发「极限弹反」轰回铜排并回电！'];
-      if(s.boss.retreat>0)return ['hot',`宿管长退幕充能 ${s.boss.retreat.toFixed(1)}s · 速清护卫、击倒电瓶工补电！`];
+      if(s.boss.retreat>0)return ['hot',`宿管长总闸力场 ${s.boss.retreat.toFixed(1)}s · 清亢奋护卫、防退幕锁塔！`];
       if(s.boss.casting>0)return ['red',`宿管长「熄灯点名」${s.boss.casting.toFixed(1)}s · 集火/大招/合闸立即打断！`];
-      if(s.boss.shield>0 && s.coil?.charge && be && root.DormSwitchroom.inside(be,cfg.coil))return ['hot','宿管长正踩中段铜排！立即合闸（键 X）双倍破盾！'];
+      if(s.boss.shield>0 && s.coil?.charge && be && root.DormSwitchroom.inside(be,cfg.coil))return ['hot','宿管长正踩中段铜排！立即合闸（键 X）一击破盾！'];
       if(s.boss.shield>0)return ['hot',`宿管长高压护盾（${Math.ceil(s.boss.shield)}）· 等踏铜排合闸或高爆发破盾！`];
       if(s.boss.chargeBoost>0)return ['red','宿管长铁拳冲锋逼近！备好门前点击触发极限弹反！'];
     }
@@ -7022,7 +7143,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
     dis.classList.toggle('armed',!live && armed);
     dis.classList.toggle('hot',!live && hot);
     const title=live?'封路中':level===6?(bossOnRail && s.boss?.shield>0?'破盾':'合闸'):q.mode==='instant'?'瞬放':q.mode==='net'?'封路':'合闸';
-    const sub=live?q.active.toFixed(1)+'s':!armed?'需充电':q.reserve>0?'备'+q.reserve.toFixed(1)+'s':bossOnRail?(s.boss?.shield>0?'双倍破盾':'宿管上排'):onRail?'排上'+onRail:q.mode==='net'?'可提前':'等踩排';
+    const sub=live?q.active.toFixed(1)+'s':!armed?'需充电':q.reserve>0?'备'+q.reserve.toFixed(1)+'s':bossOnRail?(s.boss?.shield>0?'一击破盾':'宿管上排'):onRail?'排上'+onRail:q.mode==='net'?'可提前':'等踩排';
     const b=dis.querySelector('b'), sm=dis.querySelector('small');
     if(b.textContent!==title)b.textContent=title;
     if(sm.textContent!==sub)sm.textContent=sub;
@@ -7093,47 +7214,68 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
   }
   function syncBoss(s) {
     const hud=$('bossHud'), b=s.boss;
-    const be=level===6 && b?.alive ? s.enemies.find(e=>e.type==='warden') : null;
-    if(!be || s.status!=='battle'){hud.hidden=true;return;}
+    if(level!==6 || !b || page!=='battle'){hud.hidden=true;return;}
     hud.hidden=false;
-    hud.classList.toggle('underGates',!$('gates').hidden);
-    hud.dataset.phase=String(b.phase||1);
-    const tag=b.retreat>0?'退幕充能':['','一阶 · 巡楼','二阶 · 过载','三阶 · 终焉'][b.phase||1];
-    text('bossPhaseTag',tag);
-    text('bossHpText',b.retreat>0?`${Math.ceil(be.hp)} · 免伤`:b.shield>0?`${Math.ceil(be.hp)} +盾${Math.ceil(b.shield)}`:`${Math.ceil(be.hp)} / ${be.max}`);
-    $('bossFill').style.width=Math.max(0,Math.min(100,be.hp/be.max*100)).toFixed(1)+'%';
-    const shMax = b.shieldMax || 480;
-    $('bossShieldFill').style.width=b.shield>0?Math.max(2,Math.min(100,b.shield/shMax*100)).toFixed(1)+'%':'0%';
+    const cfgB=cfg.boss, be=b.alive ? s.enemies.find(e=>e.type==='warden' && e.hp>0) : null;
+    let phaseTag, hpText, barNote='', fillPct=0, shieldPct=0, dataPhase='1';
+    if(b.defeated){
+      dataPhase='4';phaseTag='已击溃';
+      hpText=`0 / ${cfgB.hp} · 已击溃`;
+    } else if(!b.alive){
+      dataPhase='0';phaseTag='破门倒计时';
+      hpText=`破门倒计时 ${Math.max(0,cfgB.spawnAt-s.time).toFixed(1)}s`;
+      fillPct=Math.min(100,s.time/cfgB.spawnAt*100);
+    } else {
+      dataPhase=String(b.phase||1);
+      phaseTag=b.retreat>0?'退幕力场':['','一阶 · 巡楼','二阶 · 过载','三阶 · 终焉'][b.phase||1];
+      hpText=`${Math.ceil(be?.hp??b.hp)} / ${be?.max??cfgB.hp}`;
+      fillPct=Math.max(0,Math.min(100,(be?.hp??b.hp)/(be?.max??cfgB.hp)*100));
+      const shMax=b.shieldMax||cfgB.shieldHP[1];
+      shieldPct=b.shield>0?Math.max(2,Math.min(100,b.shield/shMax*100)):0;
+    }
+    if(hud.dataset.phase!==dataPhase)hud.dataset.phase=dataPhase;
+    text('bossPhaseTag',phaseTag);
+    text('bossHpText',hpText);
+    text('bossBarNote',barNote);
+    $('bossFill').style.width=fillPct.toFixed(1)+'%';
+    $('bossShieldFill').style.width=shieldPct.toFixed(1)+'%';
     const row=$('bossCastRow');
+    let cls='bossCast idle',label='',prog=0;
     if(b.jamWarn>0 && b.jamTarget){
       const tName=b.jamTarget==='top'?(s.top?.type?cfg.top.blueprints[s.top.type].name:'门顶'):b.jamTarget==='arc'?'电弧塔':'射钉炮';
-      row.hidden=false;
-      row.className='bossCast dark';
-      text('bossCastLabel',`强光锁「${tName}」${b.jamWarn.toFixed(1)}s · 切塔闪避回电`);
-      $('bossCastFill').style.width=Math.min(100,(1-b.jamWarn/cfg.boss.jamWarnSec)*100).toFixed(1)+'%';
-    } else if(b.retreat>0){
-      row.hidden=false;
-      row.className='bossCast';
-      text('bossCastLabel',`总闸绝对力场 ${b.retreat.toFixed(1)}s · 速清护卫蓄电`);
-      $('bossCastFill').style.width=Math.min(100,(1-b.retreat/(b.retreatMax||1))*100).toFixed(1)+'%';
+      cls='bossCast jam';
+      label=`强光锁「${tName}」${b.jamWarn.toFixed(1)}s · 切塔闪避回电`;
+      prog=Math.min(100,(1-b.jamWarn/cfgB.jamWarnSec)*100);
     } else if(b.casting>0){
-      row.hidden=false;
-      row.className='bossCast';
-      text('bossCastLabel',`熄灯点名 ${b.casting.toFixed(1)}s · 集火/合闸打断`);
-      $('bossCastFill').style.width=Math.min(100,(1-b.casting/cfg.boss.castSec)*100).toFixed(1)+'%';
+      cls='bossCast cast';
+      label=`熄灯点名 ${b.casting.toFixed(1)}s · 集火/大招/合闸打断`;
+      prog=Math.min(100,(1-b.casting/cfgB.castSec)*100);
+    } else if(b.retreat>0){
+      cls='bossCast retreat';
+      label=`总闸力场 ${b.retreat.toFixed(1)}s · 护卫亢奋，清怪留电`;
+      prog=Math.min(100,(1-b.retreat/(b.retreatMax||1))*100);
     } else if(s.grid?.warning>0){
-      row.hidden=false;
-      row.className='bossCast dark';
-      text('bossCastLabel',`拉闸停电预警 ${s.grid.warning.toFixed(1)}s · 切勿跳闸`);
-      $('bossCastFill').style.width=Math.min(100,(1-s.grid.warning/cfg.boss.blackoutWarn)*100).toFixed(1)+'%';
+      cls='bossCast dark';
+      label=`拉闸停电预警 ${s.grid.warning.toFixed(1)}s · 切勿过热跳闸`;
+      prog=Math.min(100,(1-s.grid.warning/cfgB.blackoutWarn)*100);
+    } else if(b.chargeBoost>0){
+      cls='bossCast charge';
+      label='铁拳冲锋压门 · 备好门前极限弹反！';
+      prog=Math.min(100,(1-b.chargeBoost/cfgB.chargeSec)*100);
     } else if(b.shield>0){
-      row.hidden=false;
-      row.className='bossCast shield';
-      text('bossCastLabel',`高压铁壁护盾 ${Math.ceil(b.shield)} · 铜排合闸双倍破盾`);
-      $('bossCastFill').style.width=Math.min(100,b.shield/shMax*100).toFixed(1)+'%';
+      cls='bossCast shield';
+      label=`高压铁壁护盾 ${Math.ceil(b.shield)} · 踏上铜排合闸破盾`;
+      prog=shieldPct;
+    } else if(b.defeated){
+      label='已击溃 · 总闸殉爆清场';
+    } else if(!b.alive){
+      label='宿管室铁门震颤 · 抓紧升级备战';
     } else {
-      row.hidden=true;
+      label=['','巡楼压境 · 留爆发打断熄灯点名','注意红线锁塔切电与铜排破盾','三阶狂暴 · 弹反重锤轰回铜排'][b.phase||1];
     }
+    if(row.className!==cls)row.className=cls;
+    text('bossCastLabel',label);
+    $('bossCastFill').style.width=prog.toFixed(1)+'%';
   }
   function sync() {
     const s=game.s;
@@ -7326,11 +7468,11 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       <div class="branchList">
         <div class="branchCard net">
           <h3>蓝图 A · 炽光炮 <small>聚焦熔甲 · 全源易伤</small></h3>
-          <p>持续冷白激光随锁定递进熔甲（无视护甲与尖啸减伤），给目标挂 <strong>+35% 全源易伤</strong>，照亮黑暗并秒清啃线者与铁臂。大招<strong>「贯通炽光束」</strong>贯通最多 4 敌并破暴走！</p>
+          <p>持续冷白激光随锁定递进熔甲（无视护甲与尖啸减伤），给目标挂 <strong>+${Math.round((tc.blueprints.beam.vuln-1)*100)}% 全源易伤</strong>，照亮黑暗并秒清啃线者与铁臂。大招<strong>「贯通炽光束」</strong>贯通最多 ${tc.blueprints.beam.burstLinks} 敌并破暴走！</p>
         </div>
         <div class="branchCard">
           <h3>蓝图 B · 震爆炮 <small>气浪推线 · 控场打断</small></h3>
-          <p>高频范围气浪轰击，主电全额强制<strong>击退+眩晕</strong>并打断举拳与啃线抽电（对啃线者 1.75× 震伤）。大招<strong>「高压震荡波」</strong>全场推线 22% 并晕 1.25 秒，极致防线救场！</p>
+          <p>高频范围气浪轰击，主电全额强制<strong>击退+眩晕</strong>并打断举拳与啃线抽电（对啃线者 ${tc.blueprints.mortar.leechBonus}× 震伤）。大招<strong>「高压震荡波」</strong>全场推线 ${Math.round(tc.blueprints.mortar.burstRepel*100)}% 并晕 ${tc.blueprints.mortar.burstStun} 秒，极致防线救场！</p>
         </div>
       </div>
       <p id="modWarn" hidden></p>`,
@@ -7345,8 +7487,8 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
     const lvName=['','第一关','第二关','第三关','第四关','第五关','第六关'][level];
     if(!playing)buttons.push(['relearn','重看'+lvName+'教学',()=>{memory[trainKey(level)]=false;save();start(seed(),'practice');}]);
     showPanel('guide','四号楼 / 值班记录','守夜手册',`
-      ${level===6?`<p><strong>三幕贯穿终极首领 · 404 宿管长</strong>　第 14 秒破门登场并切换专属三阶段动态 Boss 战配乐！打至 <strong>66% / 33%</strong> 血时退守铁窗展开「总闸绝对力场」免伤遥控护卫，期间速清随从、击倒电瓶工续电并升级门顶；退幕结束立即携<strong>高压铁壁护盾（480 / 400）+ 拉闸停电 6 秒</strong>杀回正面！彻底击倒宿管长瞬间核心殉爆清空全场直接获胜！</p>
-      <p><strong>五大破局套路</strong>　① <strong>铜排双倍破盾（键 X）</strong>：等它踩上中段铜排合闸一击碎盾；② <strong>查寝强光锁塔</strong>：红警激光瞄准当前主塔（2.5 秒），<strong>立刻切塔触发「闪避反制 +0.25 电」</strong>，否则封塔 3.6 秒；③ <strong>打断「熄灯点名」</strong>：集火/大招/合闸打断获易伤与回电，漏断会回血并封塔；④ <strong>铁拳冲锋极限弹反</strong>：门前举锤点它轰回铜排区 + 回电 0.50 格；⑤ <strong>门顶双蓝图</strong>：炽光熔甲 / 震爆共鸣重创（2.85×）各具无伤上限！</p>`:''}
+      ${level===6?`<p><strong>三幕贯穿终极首领 · 404 宿管长</strong>　第 14 秒破门登场并切换专属三阶段动态 Boss 战配乐！打至 <strong>68% / 36%</strong> 血时退守铁窗展开「总闸绝对力场」免伤并催阵护卫 ${cfg.boss.retreatHaste} 秒，期间速清随从、击倒电瓶工续电并升级门顶；退幕结束立即携<strong>高压铁壁护盾（620 / 560）+ 拉闸停电 6 秒</strong>杀回正面！彻底击倒宿管长瞬间核心殉爆清空全场直接获胜！</p>
+      <p><strong>五大破局套路</strong>　① <strong>铜排破盾（键 X）</strong>：平 A 破盾极慢，必须等它踩上中段铜排合闸 640 伤一击碎盾；② <strong>查寝强光锁塔</strong>：一阶后期起红警激光瞄准当前主塔（2.0 秒），<strong>立刻切塔触发「闪避反制 +0.22 电」</strong>，否则封塔 ${cfg.boss.jamLockSec.toFixed(1)} 秒；③ <strong>打断「熄灯点名」</strong>：3.2 秒读条需大招/铜排/集火打满 ${cfg.boss.castBreakDmg} 伤，漏断会回血 260、催阵 4 秒、封塔 4.5 秒并抽走 0.35 格电；④ <strong>铁拳冲锋极限弹反</strong>：冲锋免疫普通减速，门前举锤点它轰回铜排区 + 回电 0.50 格；⑤ <strong>门顶双蓝图</strong>：炽光熔甲 / 震爆共鸣重创（${cfg.top.blueprints.mortar.bossBonus.toFixed(2)}×）各具无伤上限！</p>`:''}
       ${level===5?`<p><strong>周期停电与应急电量</strong>　全楼将在第 38 / 74 / 108 秒经历 3 次 6 秒全面停电（提前 6 秒预警）。停电时市电归零且禁止超载，应急电池（上限 3 格）仅维持<strong>当前选定的 1 座主电塔</strong>全速运转（可随时在三塔间切换）。<strong>过热跳闸重罚震掉 1.0 格电</strong>；门闩反击（+0.35 格）与打断尖啸（+0.40 格）可精准回充！</p>
       <p><strong>门顶第三炮台与啃线者</strong>　攒够 ${cfg.top.buildCost} 零件点门顶支架（键 3）二选一装配<strong>炽光炮</strong>（递进熔甲+易伤+贯通炽光束）或<strong>震爆炮</strong>（范围推线击退+高压震荡波），可再花 ${cfg.top.upgradeCost} 零件升 II 阶（键 U）。新敌人<strong>啃线者</strong>会趴在中段电缆地槽疯狂抽走应急电，务必优先点杀或击退！</p>`:''}
       ${level===4?`<p><strong>电瓶工与高压铜排</strong>　开局配电箱自带 1 格电，走廊中段裸露着高压铜排。击倒黄衣<strong>电瓶工</strong>（每局 3 只）自动为配电箱充能；满电时击倒则电瓶暂存地上 ${cfg.coil.reserve} 秒，期间先合闸可无缝回充，超时自动回收 ${cfg.coil.recycle} 零件。点击右侧配电箱合闸（键盘 X），仅命中铜排上敌人；独立供电，双塔跳闸也能紧急救场。</p>
@@ -7409,7 +7551,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
     const who=wave.index?sideName(side)+'路'+names[wave.types[side]]:'';
     if(level===6){
       const advice=!s.stats.topType?'门顶第三炮台是击倒宿管长的核心火力，攒够 45 零件务必尽早装配炽光炮或震爆炮！':
-        s.stats.bossShieldsBroken<1?'宿管长二/三阶高压护盾极吃中段铜排双倍破盾，留电等它踏上铜排合闸（键 X）可直接击碎护盾并回电！':
+        s.stats.bossShieldsBroken<1?'宿管长二/三阶高压护盾极吃中段铜排破盾，留电等它踏上铜排合闸（键 X）可直接击碎护盾并回电！':
         s.stats.batteryLostTrip>0?'过热跳闸震掉了 '+s.stats.batteryLostTrip.toFixed(1)+' 格应急电！宿管拉闸预警期间务必先关超载控温。':
         '面对宿管长读条「熄灯点名」要集火/大招打断，门前举拳及时触发「极限弹反」可震退并白赚应急电！';
       return (wave.index?'第 '+wave.index+' 轮最险，'+who+'打掉 '+wave[side]+' 点耐久。':'')+advice;
@@ -7491,7 +7633,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       (level===3?row('打断尖啸 / 空播 / 加速',`${s.stats.howlsStopped} / ${s.stats.wastedHowls} / ${s.stats.howlBoosted}`):'')+
       (level===4?row('铜排流派 / 合闸次数',`${modLabel} / ${s.stats.discharges} 次`)+row('铜排命中 / 击杀 / 最高',`${s.stats.coilHits} / ${s.stats.coilKills} / 单次 ${s.stats.bestDischarge}`):'')+
       (level===5?row('门顶新炮 / 第三大招',`${topLabel} / ${s.stats.topBursts} 次`)+row('门顶伤害 / 击退次',`${s.stats.damage.top} / ${s.stats.topRepels}`)+row('抽电 / 跳闸扣电 / 技巧回电',`${s.stats.batteryDrained.toFixed(1)} / ${s.stats.batteryLostTrip.toFixed(1)} / +${s.stats.batteryGained.toFixed(1)} 格`):'')+
-      (level===6?row('宿管长阶段 / 破盾 / 断蓄 / 弹反',`第${s.stats.bossPhase}阶 / ${s.stats.bossShieldsBroken} / ${s.stats.bossBreaks} / ${s.stats.bossParries}`)+row('闪避锁塔 / 被封塔 / 技巧回电',`${s.stats.bossDodges||0} 次 / ${s.stats.bossJams||0} 次 / +${s.stats.batteryGained.toFixed(1)} 格`)+row('门顶新炮 / 伤害 / 铜排合闸',`${topLabel} / ${s.stats.damage.top} / ${s.stats.discharges} 次`):'')+
+      (level===6?row('宿管长阶段 / 破盾 / 断蓄 / 弹反',`第${s.stats.bossPhase}阶 / ${s.stats.bossShieldsBroken} / ${s.stats.bossBreaks} / ${s.stats.bossParries}`)+row('闪避锁塔 / 被封塔 / 技巧回电',`${s.stats.bossDodges||0} 次 / ${s.stats.bossJams||0} 次 / +${s.stats.batteryGained.toFixed(1)} 格`)+row('门顶新炮 / 伤害 / 合闸',`${topLabel} / ${s.stats.damage.top} / ${s.stats.discharges}次`):'')+
       `<p>${note}</p>`,buttons);
   }
   function endBattle(){
@@ -7523,6 +7665,7 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
     cancelAnimationFrame(frame);closePanel();endLesson('exit');
     page='home';game=null;rate=1;
     audio.scene('home');audio.pause(false);
+    $('bossHud').hidden=true;
     $('home').hidden=false;$('battle').hidden=true;
     record();
   }
@@ -7536,13 +7679,14 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
       radio?`后排尖啸者蓄力 ${base.enemies.howler.charge} 秒加速尸群。点它集火、穿甲秒杀，或关闸让它喊空。`:
       level===2?`亮灯时点一侧落闸，拦 ${cfg.bridge.delay} 秒并撞掉 ${Math.round(cfg.bridge.crush*100)}% 生命。`:
       score.wins?line:'只有一座塔能全速。穿甲打重甲，连锁拦成群。');
-    text('brief',score.wins?line:warden?'三阶段变身首领 · 铜排双倍破盾 · 极限弹反重锤 · 全机制终局大考':darkness?'门顶第三炮台二选一 · 3 次全楼停电 · 反击与打断尖啸可回充应急电':power?'场景高压放电 · 两种战斗改装流派 · 跳闸也能独立合闸':radio?'三类后半场频段随机变化 · 考验集火优先级与卷闸错峰':'七轮夹击 · 每轮只能关一边，另一边先放行');
+    text('brief',score.wins?line:warden?'三阶段首领 · 铜排一击破盾 · 极限弹反重锤 · 全机制大考':darkness?'门顶第三炮台二选一 · 3 次全楼停电 · 反击与打断尖啸可回充应急电':power?'场景高压放电 · 两种战斗改装流派 · 跳闸也能独立合闸':radio?'三类后半场频段随机变化 · 考验集火优先级与卷闸错峰':'七轮夹击 · 每轮只能关一边，另一边先放行');
   }
   function selectLevel(value,persist=true){
     level=value;
     const storm=level===2, radio=level===3, power=level===4, darkness=level===5, warden=level===6, gated=level>=2;
     if(gated)challenge=false;
     cfg=root.DormGame.rules(challenge,base,level);
+    E=cfg.economy;
     $('case').classList.toggle('bridge',storm);
     $('case').classList.toggle('radio',radio);
     $('case').classList.toggle('power',power);
@@ -7568,6 +7712,9 @@ h1,h2{font-size:clamp(24px,3.55vh,34px);font-weight:1000;letter-spacing:1px;line
     $('battle').classList.remove('finished');
     $('battle').classList.toggle('practice',rate!==1);
     cfg=root.DormGame.rules(challenge,base,level);
+    E=cfg.economy;
+    // 先按真实第 6 关顶栏高度显示 #bossHud，再让 scene.resize() 以最终 #arena 尺寸计算画布与透视起点
+    $('bossHud').hidden=(level!==6);
     bars=Array.from({length:cfg.bridge?.rounds||cfg.phases.length},()=>document.createElement('i'));
     progressBar.replaceChildren(...bars);
     // 若上一局在预警时撤离，新局的同一轮可能已经换边，必须重取头像、字幕和读屏标签。
